@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minicalculadora</title>
+    <style>
+        .calculadora {
+            width: 200px;
+            border: 2px solid #333;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #f5f5f5;
+        }
+        .linha {
+            margin: 10px 0;
+        }
+        input {
+            width: 100%;
+            padding: 5px;
+            margin-bottom: 10px;
+        }
+        button {
+            width: 40px;
+            height: 40px;
+            margin: 5px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Minicalculadora</h1>
+    
+    <div class="calculadora">
+        <input type="number" id="numero1" placeholder="Primeiro número">
+        <input type="number" id="numero2" placeholder="Segundo número">
+        
+        <div class="linha">
+            <button id="soma">+</button>
+            <button id="subtracao">-</button>
+            <button id="multiplicacao">×</button>
+            <button id="divisao">÷</button>
+        </div>
+        
+        <div id="resultado">Clique em uma operação</div>
+    </div>
+    
+    <script>
+    function mostrarOperacao(operacao) {
+        // Pega os valores dos inputs
+        const num1 = document.getElementById('numero1').value;
+        const num2 = document.getElementById('numero2').value;
+        
+        alert(`Você clicou em ${operacao}!\nNúmeros: ${num1 || "vazio"} e ${num2 || "vazio"}`);
+        
+        document.getElementById('resultado').textContent = 
+            `Operação: ${operacao} | Números: ${num1 || "?"} e ${num2 || "?"}`;
+    }
+    
+    document.getElementById('soma').addEventListener('click', function() {
+        mostrarOperacao('Soma');
+    });
+    
+    document.getElementById('subtracao').addEventListener('click', function() {
+        mostrarOperacao('Subtração');
+    });
+    
+    document.getElementById('multiplicacao').addEventListener('click', function() {
+        mostrarOperacao('Multiplicação');
+    });
+    
+    document.getElementById('divisao').addEventListener('click', function() {
+        mostrarOperacao('Divisão');
+    });
+
+    </script>
+</body>
+</html>
